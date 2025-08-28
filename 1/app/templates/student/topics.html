@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1>Мои темы</h1>
+
+    {% if topics %}
+        <div class="list-group">
+            {% for topic in topics %}
+                <div class="list-group-item mb-3">
+                    <div class="d-flex justify-content-between">
+                        <h3>{{ topic.title }}</h3>
+                        <span class="text-muted">Преподаватель: {{ topic.teacher.full_name }}</span>
+                    </div>
+
+                    <p class="mt-2">{{ topic.description }}</p>
+
+                    {% for assignment in topic.student_assignments %}
+                        {% if assignment.student_id == current_user.id and assignment.comment %}
+                            <div class="card mt-3 border-info">
+                                <div class="card-header bg-info text-white">
+                                    Комментарий преподавателя
+                                </div>
+                                <div class="card-body">
+                                    <p>{{ assignment.comment }}</p>
+
+                                </div>
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+
+                    <small class="text-muted">
+                        Дата назначения темы: {{ topic.created_at.strftime('%d.%m.%Y') }}
+                    </small>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-info">
+            У вас пока нет назначенных тем.
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

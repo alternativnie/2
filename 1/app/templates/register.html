@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Регистрация</h1>
+    <form method="POST" action="{{ url_for('auth.register') }}" autocomplete="on">
+        {{ form.hidden_tag() }}
+        <div>
+            {{ form.full_name.label }}<br>
+            {{ form.full_name(size=32, autocomplete="name") }}
+        </div>
+        <div>
+            {{ form.username.label }}<br>
+            {{ form.username(size=32, autocomplete="username") }}
+        </div>
+        <div>
+            {{ form.email.label }}<br>
+            {{ form.email(size=32, autocomplete="email") }}
+        </div>
+        <div>
+            {{ form.password.label }}<br>
+            {{ form.password(size=32, autocomplete="new-password") }}
+        </div>
+        <div>
+            {{ form.confirm_password.label }}<br>
+            {{ form.confirm_password(size=32, autocomplete="new-password") }}
+        </div>
+        <div>
+            {{ form.role.label }}<br>
+            {{ form.role() }}
+        </div>
+        <div id="group-field" style="display: none;">
+            {{ form.group_number.label }}<br>
+            {{ form.group_number(size=32, autocomplete="off") }}
+        </div>
+        <div>
+            {{ form.submit() }}
+        </div>
+    </form>
+    <p>Уже есть аккаунт? <a href="{{ url_for('auth.login') }}">Войдите</a>.</p>
+
+    <script>
+        document.getElementById('role').addEventListener('change', function() {
+            const groupField = document.getElementById('group-field');
+            groupField.style.display = this.value === 'student' ? 'block' : 'none';
+        });
+
+        // Инициализация при загрузке
+        document.addEventListener('DOMContentLoaded', function() {
+            const roleSelect = document.getElementById('role');
+            const groupField = document.getElementById('group-field');
+            groupField.style.display = roleSelect.value === 'student' ? 'block' : 'none';
+        });
+    </script>
+{% endblock %}

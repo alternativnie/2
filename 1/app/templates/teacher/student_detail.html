@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <a href="{{ url_for('main.dashboard') }}" class="btn btn-secondary mb-3">
+        ← Назад к панели преподавателя
+    </a>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <h2>{{ student.full_name }}</h2>
+            <p><strong>Группа:</strong> {{ student.group_number }}</p>
+            <p><strong>Логин:</strong> {{ student.username }}</p>
+            <p><strong>Email:</strong> {{ student.email }}</p>
+            <p><strong>Дата регистрации:</strong> {{ student.created_at.strftime('%d.%m.%Y') }}</p>
+        </div>
+    </div>
+
+    {% if assignment %}
+        <div class="card">
+
+                <h3>Назначенная тема</h3>
+            </div>
+            <div class="card-body">
+                <h4>{{ assignment.topic.title }}</h4>
+                <p>{{ assignment.topic.description }}</p>
+
+                <form method="POST" action="{{ url_for('main.update_comment', assignment_id=assignment.id) }}">
+                    <div class="form-group">
+                        <label for="comment">Комментарий к работе:</label>
+                        <textarea class="form-control" id="comment" name="comment" rows="3"
+                            placeholder="Оставьте комментарий о работе студента">{{ assignment.comment or '' }}</textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Сохранить</button>
+
+                </form>
+            </div>
+        </div>
+    {% else %}
+        <div class="alert alert-info">
+            У этого студента нет назначенной темы.
+
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

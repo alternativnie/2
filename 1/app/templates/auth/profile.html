@@ -1,0 +1,202 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="text-center">
+                        <i class="fas fa-user-edit me-2"></i>Редактирование профиля
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <!-- Сообщения -->
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                        {% if messages %}
+                            {% for category, message in messages %}
+                                <div class="alert alert-{{ category }} alert-dismissible fade show">
+                                    {{ message }}
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                </div>
+                            {% endfor %}
+                        {% endif %}
+                    {% endwith %}
+
+                    <form method="POST">
+                        {{ form.hidden_tag() }}
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    {{ form.full_name.label(class="form-label") }}
+                                    {{ form.full_name(class="form-control" + (" is-invalid" if form.full_name.errors else "")) }}
+                                    {% for error in form.full_name.errors %}
+                                        <div class="invalid-feedback">{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    {{ form.email.label(class="form-label") }}
+                                    {{ form.email(class="form-control" + (" is-invalid" if form.email.errors else "")) }}
+                                    {% for error in form.email.errors %}
+                                        <div class="invalid-feedback">{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Поле группы для студентов -->
+                        {% if current_user.role == 'student' %}
+                        <div class="mb-3">
+                            {{ form.group_number.label(class="form-label") }}
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fas fa-users"></i>
+                                </span>
+                                {{ form.group_number(
+                                    class="form-control" + (" is-invalid" if form.group_number.errors else ""),
+                                    placeholder="Введите номер группы"
+                                ) }}
+                            </div>
+                            {% for error in form.group_number.errors %}
+                                <div class="invalid-feedback">{{ error }}</div>
+                            {% endfor %}
+                            <small class="form-text text-muted">
+                                Номер группы обязателен для студентов
+                            </small>
+                        </div>
+                        {% endif %}
+
+                        <hr>
+                        <h5 class="mb-3">Смена пароля</h5>
+                        <p class="text-muted small">Заполняйте только если хотите сменить пароль</p>
+
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    {{ form.current_password.label(class="form-label") }}
+                                    {{ form.current_password(
+                                        class="form-control" + (" is-invalid" if form.current_password.errors else ""),
+                                        placeholder="Текущий пароль"
+                                    ) }}
+                                    {% for error in form.current_password.errors %}
+                                        <div class="invalid-feedback">{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    {{ form.new_password.label(class="form-label") }}
+                                    {{ form.new_password(
+                                        class="form-control" + (" is-invalid" if form.new_password.errors else ""),
+                                        placeholder="Новый пароль"
+                                    ) }}
+                                    {% for error in form.new_password.errors %}
+                                        <div class="invalid-feedback">{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    {{ form.confirm_password.label(class="form-label") }}
+                                    {{ form.confirm_password(
+                                        class="form-control" + (" is-invalid" if form.confirm_password.errors else ""),
+                                        placeholder="Подтвердите пароль"
+                                    ) }}
+                                    {% for error in form.confirm_password.errors %}
+                                        <div class="invalid-feedback">{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a href="{{ url_for('main.dashboard') }}" class="btn btn-secondary me-md-2">
+                                <i class="fas fa-arrow-left me-1"></i> Назад
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save me-1"></i> Сохранить изменения
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Информация о пользователе -->
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-info-circle me-2"></i>Информация о аккаунте
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong><i class="fas fa-user me-2"></i>Логин:</strong> {{ current_user.username }}</p>
+                            <p><strong><i class="fas fa-user-tag me-2"></i>Роль:</strong>
+                                <span class="badge bg-{% if current_user.role == 'admin' %}danger{% elif current_user.role == 'teacher' %}primary{% else %}success{% endif %}">
+                                    {% if current_user.role == 'student' %}Студент{% endif %}
+                                    {% if current_user.role == 'teacher' %}Преподаватель{% endif %}
+                                    {% if current_user.role == 'admin' %}Администратор{% endif %}
+                                </span>
+                            </p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong><i class="fas fa-calendar me-2"></i>Дата регистрации:</strong>
+                                {{ current_user.created_at.strftime('%d.%m.%Y') }}
+                            </p>
+                            {% if current_user.group_number %}
+                            <p><strong><i class="fas fa-users me-2"></i>Группа:</strong>
+                                <span class="badge bg-info">{{ current_user.group_number }}</span>
+                            </p>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Быстрое изменение группы для студентов -->
+                    {% if current_user.role == 'student' %}
+                    <hr>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h6 class="mb-0">Быстрое изменение группы</h6>
+                        <button type="button" class="btn btn-sm btn-outline-primary"
+                                data-bs-toggle="modal" data-bs-target="#quickGroupModal">
+                            <i class="fas fa-edit me-1"></i>Изменить
+                        </button>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно для быстрого изменения группы -->
+{% if current_user.role == 'student' %}
+<div class="modal fade" id="quickGroupModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Изменение группы</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="POST" action="{{ url_for('main.update_group') }}">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="newGroup" class="form-label">Новый номер группы:</label>
+                        <input type="text" class="form-control" id="newGroup" name="new_group"
+                               value="{{ current_user.group_number }}" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                    <button type="submit" class="btn btn-primary">Сохранить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
+

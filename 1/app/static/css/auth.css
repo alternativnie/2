@@ -1,0 +1,132 @@
+/* Общие стили для страницы */
+html, body {
+    height: 100%;
+    margin: 0;
+    overflow: auto;
+}
+
+/* Контейнер для страницы */
+.auth-page {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    height: 100vh;
+    padding-top: 50px;
+}
+
+/* Контейнер формы */
+.auth-page .form-container {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* Заголовок */
+.auth-page h2 {
+    font-size: 24px;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+/* Группа формы */
+.auth-page .form-group {
+    margin-bottom: 12px;
+}
+
+/* Поля ввода и селекты */
+.auth-page input,
+.auth-page select {
+    width: 100%;
+    padding: 10px;
+    margin: 6px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+    box-sizing: border-box;
+    color: #333;
+}
+
+.auth-page input::placeholder,
+.auth-page select::placeholder {
+    color: #888;
+}
+
+.auth-page input:focus,
+.auth-page select:focus {
+    border-color: #007bff;
+    outline: none;
+}
+
+/* Кнопки */
+.auth-page button {
+    width: 100%;
+    padding: 10px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 12px;
+}
+
+.auth-page button:hover {
+    background-color: #0056b3;
+}
+
+.auth-page .login-text a:hover {
+    text-decoration: underline;
+}
+
+/* Скрытое поле группы */
+#group-field {
+    display: none;
+}
+
+.auth-page #group-field input {
+    margin-top: 8px;
+}
+
+/* Кнопки выбора роли */
+.auth-page .role-selector button {
+    width: 100%;
+    padding: 10px;
+    background-color: #f8f9fa;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    color: #333;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 6px 0;
+}
+
+.auth-page .role-selector button.active {
+    background-color: #007bff;
+    color: white;
+}
+
+.auth-page .role-selector button:hover {
+    background-color: #f1f1f1;
+}
+
+.auth-page .role-selector button.active:hover {
+    background-color: #0056b3;
+    color: white;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .auth-page .form-container {
+        padding: 15px;
+    }
+
+    .auth-page h2 {
+        font-size: 20px;
+    }
+}

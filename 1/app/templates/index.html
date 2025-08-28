@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Добро пожаловать на студенческую платформу</h1>
+    {% if not current_user.is_authenticated %}
+        <p>Пожалуйста, <a href="{{ url_for('auth.login') }}">войдите</a> или <a href="{{ url_for('auth.register') }}">зарегистрируйтесь</a>.</p>
+    {% else %}
+        <p>Перейдите в <a href="{{ url_for('main.dashboard') }}">личный кабинет</a>.</p>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Ваши темы</h1>
+    {% if topics %}
+        <ul>
+            {% for topic in topics %}
+                <li>
+                    <h3>{{ topic.title }}</h3>
+                    <p>{{ topic.description }}</p>
+                    <small>Дата создания: {{ topic.created_at.strftime('%d.%m.%Y') }}</small>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>У вас пока нет назначенных тем.</p>
+    {% endif %}
+{% endblock %}
